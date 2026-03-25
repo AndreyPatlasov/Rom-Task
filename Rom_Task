@@ -1,0 +1,33 @@
+def roman_to_decimal(roman):
+
+    roman_values = {
+        'I': 1,
+        'V': 5,
+        'X': 10,
+        'L': 50,
+        'C': 100,
+        'D': 500,
+        'M': 1000
+    }
+
+    decimal_value = 0
+    length = len(roman)
+
+    for i in range(length):
+
+        current_value = roman_values[roman[i]]
+
+        if i + 1 < length and roman_values[roman[i]] < roman_values[roman[i + 1]]:
+            decimal_value -= current_value
+        else:
+            decimal_value += current_value
+
+    return decimal_value
+
+print(roman_to_decimal("IV"))
+print(roman_to_decimal("VIII"))
+print(roman_to_decimal("CM"))
+print(roman_to_decimal("XC"))
+print(roman_to_decimal("MMMM"))
+print(roman_to_decimal("MCMXCIV"))
+print(roman_to_decimal("LVIII"))
